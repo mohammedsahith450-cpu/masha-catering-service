@@ -1,0 +1,286 @@
+/* =====================================================
+   HERO — Masha Catering Service
+   ===================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(
+      165deg,
+      #3D2B1F 0%,
+      #5C1111 35%,
+      #7B1D1D 60%,
+      #3D2B1F 100%
+    );
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+
+/* Decorative overlay texture */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(201, 150, 58, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(123, 29, 29, 0.3) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Subtle geometric pattern */
+.hero__pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255, 255, 255, 0.015) 40px,
+      rgba(255, 255, 255, 0.015) 41px
+    );
+  pointer-events: none;
+}
+
+/* ── Content ── */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* ── Badge ── */
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(201, 150, 58, 0.4);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: heroFadeUp 0.7s ease both;
+}
+
+.hero__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── Title ── */
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.12;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+  animation: heroFadeUp 0.8s ease 0.1s both;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+/* ── Description ── */
+.hero__desc {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.8;
+  margin-bottom: 20px;
+  max-width: 480px;
+  animation: heroFadeUp 0.8s ease 0.2s both;
+}
+
+/* ── Location ── */
+.hero__location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 40px;
+  animation: heroFadeUp 0.8s ease 0.3s both;
+}
+
+.hero__location svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── CTAs ── */
+.hero__ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: heroFadeUp 0.8s ease 0.4s both;
+}
+
+.hero__cta-primary {
+  padding: 16px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+}
+
+.hero__cta-secondary {
+  padding: 16px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  transition: var(--transition);
+}
+
+.hero__cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ── Scroll indicator ── */
+.hero__scroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 64px;
+  animation: heroFadeUp 0.8s ease 0.6s both;
+}
+
+.hero__scroll-line {
+  width: 48px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0%   { left: -100% }
+  100% { left: 100% }
+}
+
+.hero__scroll span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ── Highlights / Chips ── */
+.hero__highlights {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 2;
+  animation: heroFadeRight 0.9s ease 0.5s both;
+}
+
+.hero__chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(201, 150, 58, 0.25);
+  border-radius: 50px;
+  padding: 12px 20px;
+  backdrop-filter: blur(12px);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.hero__chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(201, 150, 58, 0.5);
+  transform: translateX(-4px);
+}
+
+.hero__chip-icon {
+  font-size: 1.2rem;
+}
+
+/* Animations */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+
+@keyframes heroFadeRight {
+  from { opacity: 0; transform: translate(24px, -50%) }
+  to   { opacity: 1; transform: translate(0, -50%) }
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .hero__highlights {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 100px 0 60px;
+  }
+
+  .hero__ctas {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__cta-primary,
+  .hero__cta-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: 2rem;
+  }
+  .hero__scroll {
+    display: none;
+  }
+}

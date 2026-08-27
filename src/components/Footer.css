@@ -1,0 +1,200 @@
+/* =====================================================
+   FOOTER — Masha Catering Service
+   ===================================================== */
+
+.footer {
+  background: var(--brown);
+  color: var(--ivory);
+}
+
+.footer__top {
+  padding: 72px 0 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+
+/* ── Brand ── */
+.footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.footer__logo-mark {
+  width: 44px;
+  height: 44px;
+  background: var(--maroon);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.footer__logo-mark span {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.footer__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.footer__logo-name {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ivory);
+}
+
+.footer__logo-tag {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer__desc {
+  font-size: 0.9rem;
+  color: rgba(245, 239, 230, 0.7);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.footer__whatsapp {
+  display: inline-flex;
+  font-size: 0.85rem;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+}
+
+/* ── Columns ── */
+.footer__col-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+}
+
+.footer__nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__nav-link {
+  font-size: 0.875rem;
+  color: rgba(245, 239, 230, 0.7);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: inline-block;
+}
+
+.footer__nav-link:hover {
+  color: var(--gold-light);
+}
+
+.footer__nav-item {
+  font-size: 0.875rem;
+  color: rgba(245, 239, 230, 0.7);
+}
+
+/* ── Contact list ── */
+.footer__contact {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer__contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: rgba(245, 239, 230, 0.7);
+  line-height: 1.6;
+}
+
+.footer__contact li svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.footer__contact-link {
+  color: rgba(245, 239, 230, 0.7);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer__contact-link:hover {
+  color: var(--gold-light);
+}
+
+/* ── Bottom bar ── */
+.footer__bottom {
+  padding: 24px 0;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer__copy {
+  font-size: 0.8rem;
+  color: rgba(245, 239, 230, 0.5);
+}
+
+.footer__credits {
+  font-size: 0.8rem;
+  color: rgba(245, 239, 230, 0.4);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer__brand {
+    grid-column: auto;
+  }
+
+  .footer__bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

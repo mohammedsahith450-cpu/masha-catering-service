@@ -1,0 +1,163 @@
+/* =====================================================
+   VIDEO SECTION — Masha Catering Service
+   ===================================================== */
+
+.video-section {
+  background: var(--ivory);
+  padding: 96px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-section__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(201, 150, 58, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(123, 29, 29, 0.06) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* ── Video Grid (2 columns on desktop) ── */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── Video Card ── */
+.video-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--ivory-dark);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--gold-pale);
+}
+
+/* Player wrapper */
+.video-card__player-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d0906;
+  overflow: hidden;
+}
+
+.video-player {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background: #000;
+  outline: none;
+}
+
+/* Custom card body */
+.video-card__body {
+  padding: 24px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+}
+
+.video-card__meta {
+  margin-bottom: 10px;
+}
+
+.video-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  background: rgba(123, 29, 29, 0.08);
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+.video-card__emoji {
+  font-size: 0.9rem;
+}
+
+.video-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.video-card__desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ── CTA wrap ── */
+.video-section__cta-wrap {
+  margin-top: 56px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.video-section__cta-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--brown);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    gap: 28px;
+  }
+
+  .video-card__body {
+    padding: 20px 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .video-section {
+    padding: 72px 0;
+  }
+
+  .video-card {
+    border-radius: var(--radius-md);
+  }
+
+  .video-card__title {
+    font-size: 1.15rem;
+  }
+
+  .video-card__desc {
+    font-size: 0.85rem;
+  }
+
+  .video-section__cta-wrap .btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+}

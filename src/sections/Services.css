@@ -1,0 +1,167 @@
+/* =====================================================
+   SERVICES — Masha Catering Service
+   ===================================================== */
+
+.services {
+  background: var(--cream);
+  padding: 96px 0;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ── Service Card ── */
+.service-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--ivory-dark);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--maroon), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--gold-pale);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Icon */
+.service-card__icon-wrap {
+  width: 72px;
+  height: 72px;
+  background: var(--ivory);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  border: 1px solid var(--ivory-dark);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.service-card:hover .service-card__icon-wrap {
+  background: var(--gold-pale);
+  border-color: var(--gold);
+}
+
+.service-card__emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Body */
+.service-card__body {
+  flex: 1;
+}
+
+.service-card__sub {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.service-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 14px;
+}
+
+.service-card__desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* Footer CTA */
+.service-card__footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ivory-dark);
+}
+
+.service-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--maroon);
+  text-decoration: none;
+  transition: gap 0.2s, color 0.2s;
+}
+
+.service-card__cta:hover {
+  color: var(--maroon-dark);
+  gap: 10px;
+}
+
+/* ── Bottom note ── */
+.services__note {
+  margin-top: 48px;
+  text-align: center;
+  background: var(--ivory);
+  border: 1px solid var(--ivory-dark);
+  border-radius: var(--radius-lg);
+  padding: 24px 32px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.services__note p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.services__note strong {
+  color: var(--maroon);
+  font-weight: 600;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    padding: 28px 24px;
+  }
+}

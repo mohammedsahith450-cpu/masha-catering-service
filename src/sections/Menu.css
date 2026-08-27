@@ -1,0 +1,203 @@
+/* =====================================================
+   MENU — Masha Catering Service
+   ===================================================== */
+
+.menu {
+  background: var(--ivory);
+  padding: 96px 0;
+}
+
+/* ── Filter tabs ── */
+.menu__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.menu__filter-btn {
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--white);
+  color: var(--text-muted);
+  border: 1.5px solid var(--ivory-dark);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.menu__filter-btn:hover {
+  border-color: var(--maroon);
+  color: var(--maroon);
+}
+
+.menu__filter-btn--active {
+  background: var(--maroon);
+  color: var(--white);
+  border-color: var(--maroon);
+}
+
+/* ── Menu Grid ── */
+.menu__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* ── Menu Card ── */
+.menu-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--ivory-dark);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  animation: menuCardFade 0.4s ease both;
+}
+
+@keyframes menuCardFade {
+  from { opacity: 0; transform: translateY(12px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold-pale);
+}
+
+/* Emoji */
+.menu-card__emoji-wrap {
+  width: 56px;
+  height: 56px;
+  background: var(--ivory);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ivory-dark);
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.menu-card:hover .menu-card__emoji-wrap {
+  background: var(--gold-pale);
+}
+
+.menu-card__emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* Body */
+.menu-card__body {
+  flex: 1;
+}
+
+.menu-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.menu-card__name {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brown);
+  line-height: 1.3;
+}
+
+.menu-card__tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  background: rgba(123, 29, 29, 0.07);
+  padding: 3px 10px;
+  border-radius: 50px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.menu-card__desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.menu-card__ornament {
+  margin-top: auto;
+}
+
+/* ── Enquiry Banner ── */
+.menu__enquiry {
+  margin-top: 56px;
+  background: var(--maroon);
+  border-radius: var(--radius-lg);
+  padding: 32px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.menu__enquiry-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu__enquiry-emoji {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.menu__enquiry-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.menu__enquiry-sub {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .menu__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu__enquiry {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 24px;
+  }
+
+  .menu__enquiry-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .menu__enquiry .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

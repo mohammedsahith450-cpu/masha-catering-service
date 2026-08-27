@@ -1,0 +1,415 @@
+/* =====================================================
+   NAVBAR — Masha Catering Service
+   ===================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+  padding: 0;
+  background: transparent;
+}
+
+.navbar--scrolled,
+.navbar--menu-open {
+  background: rgba(250, 246, 240, 0.98);
+  box-shadow: 0 2px 20px rgba(61, 43, 31, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  gap: 16px;
+}
+
+/* ── Brand ── */
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.navbar__logo-mark {
+  width: 44px;
+  height: 44px;
+  background: var(--maroon);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.navbar__logo-mark span {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.navbar__brand:hover .navbar__logo-mark {
+  background: var(--maroon-dark);
+  transform: scale(1.05);
+}
+
+.navbar__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.navbar__logo-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brown);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.navbar__logo-sub {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Hero state: white text when not scrolled and menu not open */
+.navbar:not(.navbar--scrolled):not(.navbar--menu-open) .navbar__logo-name {
+  color: var(--white);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.navbar:not(.navbar--scrolled):not(.navbar--menu-open) .navbar__logo-sub {
+  color: rgba(255, 255, 255, 0.85);
+}
+.navbar:not(.navbar--scrolled):not(.navbar--menu-open) .navbar__logo-mark {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.navbar:not(.navbar--scrolled):not(.navbar--menu-open) .navbar__logo-mark span {
+  color: var(--gold-light);
+}
+
+/* ── Nav links (Desktop) ── */
+.navbar__nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+
+.navbar__link {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--brown);
+  text-decoration: none;
+  transition: var(--transition);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 12px;
+  right: 12px;
+  height: 1.5px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  border-radius: 1px;
+}
+
+.navbar__link:hover::after,
+.navbar__link--active::after {
+  transform: scaleX(1);
+}
+
+.navbar__link:hover {
+  color: var(--maroon);
+}
+
+.navbar__link--active {
+  color: var(--maroon);
+  font-weight: 600;
+}
+
+/* Hero state: white nav links on desktop */
+.navbar:not(.navbar--scrolled):not(.navbar--menu-open) .navbar__link {
+  color: rgba(255, 255, 255, 0.9);
+}
+.navbar:not(.navbar--scrolled):not(.navbar--menu-open) .navbar__link:hover,
+.navbar:not(.navbar--scrolled):not(.navbar--menu-open) .navbar__link--active {
+  color: var(--white);
+}
+.navbar:not(.navbar--scrolled):not(.navbar--menu-open) .navbar__link::after {
+  background: var(--gold-light);
+}
+
+/* ── Actions ── */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.navbar__whatsapp {
+  padding: 10px 18px;
+  font-size: 0.8rem;
+}
+
+/* ── Hamburger ── */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  gap: 5px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+  padding: 0;
+}
+
+.navbar__hamburger:hover {
+  background: rgba(61, 43, 31, 0.08);
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--brown);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+  transform-origin: center;
+}
+
+.navbar:not(.navbar--scrolled):not(.navbar--menu-open) .navbar__hamburger span {
+  background: var(--white);
+}
+
+.navbar__hamburger--open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar__hamburger--open span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+.navbar__hamburger--open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Mobile Menu Dropdown ── */
+.navbar__mobile {
+  display: none;
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--ivory-dark);
+  box-shadow: var(--shadow-lg);
+  padding: 20px 24px 28px;
+  transform: translateY(-20px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 999;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+
+.navbar__mobile--open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.navbar__mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+}
+
+.navbar__mobile-link {
+  display: block;
+  padding: 13px 16px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--brown);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s, color 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.navbar__mobile-link:hover,
+.navbar__mobile-link--active {
+  background: var(--ivory);
+  color: var(--maroon);
+  border-left-color: var(--maroon);
+}
+
+.navbar__mobile-whatsapp {
+  margin-top: 16px;
+  width: 100%;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.navbar__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 998;
+  top: 72px;
+}
+
+/* ── Responsive rules ── */
+@media (max-width: 1024px) {
+  .navbar__inner {
+    height: 72px;
+  }
+
+  .navbar__nav {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  .navbar__mobile {
+    display: block;
+  }
+
+  .navbar__whatsapp {
+    display: none;
+  }
+}
+
+/* Mobile Screens: 480px, 430px, 414px, 390px, 375px */
+@media (max-width: 480px) {
+  .navbar__inner {
+    height: 68px;
+    gap: 8px;
+  }
+
+  .navbar__brand {
+    gap: 10px;
+  }
+
+  .navbar__logo-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+  }
+
+  .navbar__logo-mark span {
+    font-size: 1.2rem;
+  }
+
+  .navbar__logo-text {
+    display: flex !important;
+  }
+
+  .navbar__logo-name {
+    font-size: 1.02rem;
+  }
+
+  .navbar__logo-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .navbar__mobile {
+    top: 68px;
+    padding: 16px 18px 24px;
+  }
+
+  .navbar__overlay {
+    top: 68px;
+  }
+}
+
+/* Extra small screens: 320px - 360px */
+@media (max-width: 360px) {
+  .navbar__inner {
+    height: 64px;
+    gap: 6px;
+  }
+
+  .navbar__brand {
+    gap: 8px;
+  }
+
+  .navbar__logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+  }
+
+  .navbar__logo-mark span {
+    font-size: 1.1rem;
+  }
+
+  .navbar__logo-name {
+    font-size: 0.92rem;
+  }
+
+  .navbar__logo-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+  }
+
+  .navbar__hamburger {
+    width: 38px;
+    height: 38px;
+  }
+
+  .navbar__hamburger span {
+    width: 20px;
+  }
+
+  .navbar__mobile {
+    top: 64px;
+  }
+
+  .navbar__overlay {
+    top: 64px;
+  }
+}
